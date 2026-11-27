@@ -33,13 +33,24 @@ db.execute("""
 """)
 db.commit()
 
+db = sqlite3.connect("haruka.db")
+db.execute("""
+    CREATE TABLE IF NOT EXISTS streaks (
+        user_id   INTEGER PRIMARY KEY,
+        streak    INTEGER NOT NULL,
+        best      INTEGER NOT NULL,
+        last_date TEXT NOT NULL
+    )
+""")
+db.commit() 
+
 #* milestones for the streak (wip)
-# MILESTONES = {
-#     3: {"title": "New Friend",  "message": },
-#     7: {"title": "asd", "asdbaod":},
-#     14:{"title": "asd2", "asdbaod2": },
-#     30:{"title": "asd3", "asdbaod3": },
-# }
+REWARDS = {
+    3: {"title": "New Friend",  "message": "asoidgadf"},
+    7: {"title": "asd", "asdbaod": "asoidgadf"},
+    14:{"title": "asd2", "asdbaod2": "asoidgadf"},
+    30:{"title": "asd3", "asdbaod3": "asoidgadf"},
+}
 
 #* updating the streak
 def update_streak(user_id: int):
@@ -99,7 +110,7 @@ async def on_ready():
 load_dotenv()
 TOKEN = os.getenv('DISCORD_TOKEN')
 
-
+#! ------  Global Functions  --------
 
 #! ------  Bot Commands  --------
 #? ------  Fun/Game Commands  --------
@@ -165,6 +176,9 @@ async def streak(interaction: discord.Interaction):
         color=0x6934ad
     )
     embed.set_thumbnail(url="attachment://emoji.jpg")
+
+    rewardStat = f"{REWARDS.title}"
+    embed.fields(text=rewardStat)
 
     footer = f"Headpat streak: **{streak}**!"
     embed.set_footer(text=footer)
